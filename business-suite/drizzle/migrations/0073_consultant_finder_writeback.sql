@@ -1,0 +1,1 @@
+DO $$ DECLARE d text;BEGIN d:=pg_get_functiondef('public.finder_write_back(uuid,text,boolean)'::regprocedure);d:=replace(d,'public.is_manager(auth.uid())','public.can_view_analytics(auth.uid())');EXECUTE d;END $$;

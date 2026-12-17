@@ -1,0 +1,27 @@
+import { describe,it,expect } from 'vitest';
+import { whatsappPhone,templateParameters,withinWhatsAppWindow,canReplyToWhatsApp,fundingAmount,whatsappDeliveryError,whatsappTemplateValues,type WhatsAppTemplate } from './whatsapp';
+describe('WhatsApp rules',()=>{
+  const replyAt='2026-11-21T15:00:00Z';const now=Date.parse('2026-11-21T15:25:00Z');
+  it('allows the approved assigned member to answer a customer reply',()=>expect(canReplyToWhatsApp(true,false,true,replyAt,now)).toBe(true));
+  it('refuses another member even with a customer reply',()=>expect(canReplyToWhatsApp(true,false,false,replyAt,now)).toBe(false));
+  it('refuses unapproved members',()=>expect(canReplyToWhatsApp(false,false,true,replyAt,now)).toBe(false));
+  it('does not let members initiate custom messages without a reply',()=>expect(canReplyToWhatsApp(true,false,true,null,now)).toBe(false));
+  it('refuses member replies at the 24-hour boundary',()=>expect(canReplyToWhatsApp(true,false,true,replyAt,Date.parse('2026-11-22T15:00:00Z'))).toBe(false));
+  it('retains admin conversation reply access',()=>expect(canReplyToWhatsApp(true,true,false,replyAt,now)).toBe(true));
+  it('fills the agent name automatically from the current caller',()=>expect(whatsappTemplateValues(['{agent_name}'],{amount:'25000',clientName:'Jane'},{},'Alex')).toEqual(['Alex']));
+  it('uses the edited funding amount',()=>expect(whatsappTemplateValues(['{funding_amount}'],{amount:'£25,000'},{},'Alex')).toEqual(['25,000']));
+  it('uses the edited agent name',()=>expect(whatsappTemplateValues(['{agent_name}'],{agentName:'Sam'},{},'Alex')).toEqual(['Sam']));
+  it('uses the edited client name in the greeting',()=>{const t:WhatsAppTemplate={name:'personalised',language:'en_GB',status:'APPROVED',components:[{type:'BODY',text:'Hi {{1}}, funding £{{2}}. Thanks, {{3}}, Account Manager'}]};expect(templateParameters(t,whatsappTemplateValues(['{client_name}','{funding_amount}','{agent_name}'],{clientName:'Jane',amount:'10,000',agentName:'Alex'},{full_name:'Old name'},'Old agent'),{},'').body).toBe('Hi Jane, funding £10,000. Thanks, Alex, Account Manager');});
+  it('rejects empty or multiline edited names',()=>{expect(()=>whatsappTemplateValues(['{client_name}'],{clientName:''},{full_name:'Jane'},'Alex')).toThrow('client name');expect(()=>whatsappTemplateValues(['{agent_name}'],{agentName:'Alex\nInjected'},{},'')).toThrow('agent name');});
+  it('extracts the stored Meta currency failure and billing resolution',()=>{const url='https://business.facebook.com/billing_hub/accounts/details/?wizard_name=CHANGE_COUNTRY_CURRENCY';expect(whatsappDeliveryError([{code:131042,href:url,error_data:{details:'Message failed to send because your WhatsApp Business account currency is not configured.'}}])).toEqual({message:'Meta could not deliver this message because your WhatsApp Business account currency is not configured.',setupUrl:url});});
+  it('never exposes unsafe provider resolution links',()=>{for(const href of ['javascript:alert(1)','https://business.facebook.com.evil.test/billing_hub/','http://business.facebook.com/billing_hub/'])expect(whatsappDeliveryError([{message:'Failed',href}])?.setupUrl).toBeUndefined();});
+  it('requires a real funding amount for £X',()=>{expect(fundingAmount('£10,000')).toBe('10,000');expect(()=>fundingAmount('X')).toThrow('amount');expect(()=>fundingAmount('0')).toThrow('amount');});
+  it('formats the connected UK number as digits',()=>expect(whatsappPhone('+44 7983432006')).toBe('447983432006'));
+  it('normalizes UK local numbers',()=>expect(whatsappPhone('07983432006')).toBe('447983432006'));
+  it('requires an approved template',()=>expect(()=>templateParameters({name:'funding',language:'en_GB',status:'PENDING',components:[]},[],{},'')).toThrow('not approved'));
+  it('requires the exact approved parameter count',()=>{const t:WhatsAppTemplate={name:'funding',language:'en_GB',status:'APPROVED',components:[{type:'BODY',text:'Hello {{1}}'}]};expect(()=>templateParameters(t,[],{},'')).toThrow('count');expect(templateParameters(t,['{name}'],{full_name:'Jane'},'').body).toBe('Hello Jane');});
+  it('closes custom replies at 24 hours',()=>{expect(withinWhatsAppWindow('2026-11-17T00:00:00Z',Date.parse('2026-11-17T23:59:59Z'))).toBe(true);expect(withinWhatsAppWindow('2026-11-17T00:00:00Z',Date.parse('2026-11-18T00:00:00Z'))).toBe(false);expect(withinWhatsAppWindow(null)).toBe(false);});
+});import { describe as d2, it as i2, expect as e2 } from 'vitest';
+import { templateParameters as tp2 } from './whatsapp';
+d2('button templates',()=>{i2('sends approved templates with static buttons',()=>{const r=tp2({name:'b',language:'en_GB',status:'APPROVED',components:[{type:'BODY',text:'Hi {{1}}'},{type:'FOOTER',text:'F'},{type:'BUTTONS',buttons:[{type:'URL',text:'Go',url:'https://x.y/'},{type:'QUICK_REPLY',text:'Stop'}]}]},['Jane'],{},'');e2(r.body).toBe('Hi Jane\n\nF');});
+i2('rejects dynamic URL buttons',()=>{e2(()=>tp2({name:'b',language:'en_GB',status:'APPROVED',components:[{type:'BODY',text:'Hi'},{type:'BUTTONS',buttons:[{type:'URL',text:'Go',url:'https://x.y/{{1}}'}]}]},[],{},'')).toThrow();});});

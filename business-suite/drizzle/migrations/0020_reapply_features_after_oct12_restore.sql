@@ -1,0 +1,1 @@
+COMMENT ON FUNCTION public.guard_lead_delete() IS 'Blocks deleting leads with a future follow-up or Interested/Callback outcome; re-applied after the 12 Oct database restore.';

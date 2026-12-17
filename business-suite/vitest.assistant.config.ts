@@ -1,0 +1,1 @@
+export default { resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } }, test: { include: ['src/lib/assistant-data.test.ts', 'src/lib/assistant-follow-up-actions.test.ts', 'src/lib/member-reminders.test.ts', 'src/lib/follow-up-assistant*.test.ts', 'src/lib/followups.test.ts', 'src/lib/roles.test.ts'] } };

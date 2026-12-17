@@ -1,0 +1,3 @@
+import {z} from 'zod';
+export const emailContextSchema=z.object({first_name:z.string().trim().min(1).max(100),name:z.string().trim().min(1).max(200),company:z.string().trim().min(1).max(200),website:z.string().trim().max(500),caller_name:z.string().trim().min(1).max(100)}).refine(v=>Object.values(v).every(t=>!/[\r\n{}]/.test(t)),'Use single-line email details.');
+export function savedEmailContext(value:unknown,fallback:Record<string,string>):Record<string,string>{const r=emailContextSchema.safeParse(value);return r.success?r.data:fallback;}

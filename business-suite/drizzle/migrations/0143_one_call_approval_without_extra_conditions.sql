@@ -1,0 +1,1 @@
+DO $$ DECLARE d text;BEGIN SELECT pg_get_functiondef('public.approve_one_prospect_call(uuid,text)'::regprocedure) INTO d;d:=replace(d,'IF length(trim(coalesce(p_note,'''')))<10 THEN RAISE EXCEPTION ''Record an approval reason'';END IF;','');d:=replace(d,'''Admin approved one additional call: ''||left(p_note,1000)','''Admin approved one additional call''');EXECUTE d;END $$;

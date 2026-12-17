@@ -1,0 +1,13 @@
+import { createServerFn } from '@tanstack/react-start';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import { z } from 'zod';
+async function admin(c:{supabase:import('@supabase/supabase-js').SupabaseClient<import('@/integrations/supabase/types').Database>;userId:string}){const r=await c.supabase.rpc('has_role',{_user_id:c.userId,_role:'admin'});if(r.error||!r.data)throw new Error('Admin only.');}
+export const checkWhatsAppNumber=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid()}).parse(v)).handler(async({data,context})=>{
+  await admin(context);const {loadWhatsAppNumber}=await import('./whatsapp-account.server');const {whatsappNumberHealth}=await import('./whatsapp-health.server');const {whatsappTemplates}=await import('./whatsapp.server');const number=await loadWhatsAppNumber(data.id);const health=await whatsappNumberHealth(number);let templates:{name:string;language:string;status:string}[]=[];try{templates=(await whatsappTemplates(number)).map(t=>({name:t.name,language:t.language,status:t.status}));}catch{/* Health already reports unavailable account details. */}return {...health,templates};
+});
+export const saveInboundNumber=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({id:z.string().uuid(),phoneId:z.string().regex(/^\d{5,30}$/),wabaId:z.string().regex(/^\d{5,30}$/).nullable(),secretName:z.literal('WHATSAPP_INBOUND_ACCESS_TOKEN').nullable(),active:z.boolean()}).parse(v)).handler(async({data,context})=>{
+  await admin(context);const {loadWhatsAppNumber}=await import('./whatsapp-account.server');const n=await loadWhatsAppNumber(data.id);if(n.purpose!=='inbound')throw new Error('Outbound configuration is unchanged.');
+  const next={...n,phone_number_id:data.phoneId,waba_id:data.wabaId,token_secret_name:data.secretName};
+  if(data.active){const {whatsappNumberHealth}=await import('./whatsapp-health.server');const h=await whatsappNumberHealth(next);if(!h.connected||h.subscribed!==true||!h.nameMatches||n.account_paused)throw new Error(h.error??'Inbound account needs connection, subscription and Serving Foxes display name before activation.');}
+  const r=await context.supabase.from('whatsapp_numbers').update({phone_number_id:data.phoneId,waba_id:data.wabaId,token_secret_name:data.secretName,active:data.active,state:data.active?'Connected':'Inactive'}).eq('id',data.id).eq('purpose','inbound');if(r.error)throw r.error;return {ok:true};
+});

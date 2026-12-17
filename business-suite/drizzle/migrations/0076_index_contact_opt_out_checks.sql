@@ -1,0 +1,2 @@
+CREATE INDEX leads_stopped_contact_email ON public.leads(lower(trim(email))) WHERE contact_stopped_at IS NOT NULL;
+CREATE INDEX leads_stopped_contact_phone ON public.leads(regexp_replace(phone,'[^0-9]','','g')) WHERE contact_stopped_at IS NOT NULL;

@@ -1,0 +1,3 @@
+ALTER POLICY "hidden_prior_history_calls" ON public.call_logs USING ((select public.has_role((select auth.uid()), 'admin'::app_role)) OR public.lead_history_visible(lead_id, created_at));
+ALTER POLICY "hidden_prior_history_events" ON public.lead_events USING ((select public.has_role((select auth.uid()), 'admin'::app_role)) OR public.lead_history_visible(lead_id, created_at));
+ALTER POLICY "admins read hidden notes" ON public.lead_hidden_notes USING ((select public.has_role((select auth.uid()), 'admin'::app_role)));

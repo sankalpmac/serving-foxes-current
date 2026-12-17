@@ -1,0 +1,1 @@
+ALTER TABLE public.email_send_approvals ADD COLUMN IF NOT EXISTS sender_email text;

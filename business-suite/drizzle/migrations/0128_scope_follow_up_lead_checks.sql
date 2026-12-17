@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION public.follow_up_last_call(p_lead uuid) RETURNS timestamp with time zone LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
+SELECT greatest(l.last_called_at,(SELECT max(created_at) FROM public.call_logs WHERE lead_id=l.id)) FROM public.leads l
+WHERE l.id=p_lead AND (auth.uid() IS NULL OR auth.role()='service_role' OR l.assigned_to=auth.uid() OR public.is_manager(auth.uid()) OR public.has_role(auth.uid(),'hr_consultant'::public.app_role)) $$;
+CREATE OR REPLACE FUNCTION public.follow_up_eligible(p_lead uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
+SELECT EXISTS(SELECT 1 FROM public.leads l WHERE l.id=p_lead AND (auth.uid() IS NULL OR auth.role()='service_role' OR l.assigned_to=auth.uid() OR public.is_manager(auth.uid()) OR public.has_role(auth.uid(),'hr_consultant'::public.app_role)))
+AND (public.follow_up_last_call(p_lead) IS NOT NULL OR EXISTS(SELECT 1 FROM public.leads l WHERE l.id=p_lead AND l.follow_up_direction='inbound' AND (EXISTS(SELECT 1 FROM public.lemlist_replies r WHERE r.lead_id=l.id AND r.classification IN('positive','amber') AND r.dismissed_at IS NULL) OR EXISTS(SELECT 1 FROM public.inbound_lead_events i WHERE i.lead_id=l.id AND i.source='meta_ads')))) $$;

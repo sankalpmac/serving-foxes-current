@@ -1,0 +1,93 @@
+[
+  {
+    "id": "e2a2304c-a22c-40f9-8cd8-6313aae3bb00",
+    "kind": "energy",
+    "name": "Energy email 1",
+    "subject": "Is there something hiding in your energy bill?",
+    "body": "Hi {first_name},\n\nQuick question.\n\nHave you ever looked closely at what {company} is actually paying for electricity and gas?\n\nMany businesses focus on the total amount they pay without reviewing the unit rates, standing charges or contract conditions behind it.\n\nThere could be an opportunity worth exploring, but you wouldn't know without comparing.\n\nWould you be open to a quick review?\n\nWhat would you most like to understand about your current energy costs, and how could we help you review them?\n\nKind regards,\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "0418f035-f372-4178-87c2-184c2d5a87ff",
+    "kind": "energy",
+    "name": "Energy email 2",
+    "subject": "Do you know what happens when your energy contract ends?",
+    "body": "Hi {first_name},\n\nSomething worth checking with your current business energy agreement...\n\nDo you know exactly what happens when your electricity or gas contract reaches its end date?\n\nDepending on your agreement, you could face different renewal terms, out-of-contract rates or notice requirements.\n\nIt's something many business owners only think about when renewal is approaching.\n\nDo you know when your current agreement expires?\n\nHow are you preparing for your next energy renewal, and what would help you feel clearer about your options?\n\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "3f0f458d-3895-4c27-8cad-594d727c8d36",
+    "kind": "energy",
+    "name": "Energy email 3",
+    "subject": "A quick question that could be worth £££",
+    "body": "Hi {first_name},\n\nIf there was an opportunity to reduce {company}'s electricity or gas costs, would you want to know about it?\n\nEven a small difference in your unit rates can make a noticeable difference over a full year, depending on your business's energy consumption.\n\nWe're helping businesses explore alternative supplier options and compare their existing arrangements.\n\nWould you be interested in seeing whether there's anything more competitive available?\n\nWhat would you want to know before comparing alternative energy arrangements for your business?\n\nKind regards,\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "7533e1bc-46aa-4ff8-a5be-b9c06622ec6f",
+    "kind": "energy",
+    "name": "Energy email 4",
+    "subject": "One thing most business owners rarely check...",
+    "body": "Hi {first_name},\n\nThere's something interesting about business energy contracts.\n\nMost people look at their overall bill, but don't always pay attention to the daily standing charge.\n\nEven when energy consumption is low, standing charges continue to contribute towards the overall cost.\n\nWhen was the last time you checked both your unit rates and standing charges?\n\nIt could be worth another look.\n\nWhat have you noticed about your unit rates and standing charges, and what would you like us to help you check?\n\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "2181d9d7-ae83-4cfb-8080-5669f879736f",
+    "kind": "energy",
+    "name": "Energy email 5",
+    "subject": "Could you be missing out on a better energy deal?",
+    "body": "Hi {first_name},\n\nJust something to consider.\n\nEnergy suppliers can have different rates, contract structures and availability depending on the business and contract start date.\n\nYour existing agreement might have been competitive when you originally signed it, but that doesn't necessarily mean it's still the best option available.\n\nWouldn't it be worth knowing what alternatives are currently available before your next renewal?\n\nHappy to help you explore this.\n\nWhat matters most to you in your next energy agreement, and how could we support your comparison?\n\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "7cd82490-5207-4dde-96f4-cafdc247c69c",
+    "kind": "energy",
+    "name": "Energy email 6",
+    "subject": "When did you last question your energy supplier?",
+    "body": "Hi {first_name},\n\nCan I ask you something?\n\nWhen was the last time you actually compared your current electricity and gas rates against other suppliers?\n\nMany businesses stay with the same supplier simply because it's easier than exploring alternatives.\n\nBut staying with your current supplier doesn't automatically mean you're getting the most competitive arrangement.\n\nA comparison could help establish whether there's anything better available.\n\nWould you be open to one?\n\nWhat has your experience with your current supplier been like, and what would you want from an alternative?\n\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "34f2b4b7-0146-4a2a-8c35-b449f2e01c28",
+    "kind": "energy",
+    "name": "Energy email 7",
+    "subject": "Something worth checking before your next renewal...",
+    "body": "Hi {first_name},\n\nOne thing I'd recommend checking before your next business energy renewal is your contract's notice period.\n\nSome agreements have specific requirements around termination and renewal.\n\nMissing a relevant deadline could affect the options available to you.\n\nIt's always better to understand your position before your contract approaches its end date.\n\nDo you know when {company}'s current agreement finishes?\n\nWhat would help you feel confident about your notice period and the steps before your next renewal?\n\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "86ea0788-06d3-44b9-8eec-847cc3531d98",
+    "kind": "energy",
+    "name": "Energy email 8",
+    "subject": "What if comparing energy suppliers was easier than you think?",
+    "body": "Hi {first_name},\n\nI appreciate that energy contracts probably aren't something you want to spend hours researching.\n\nThat's where we can help.\n\nWe can assist with comparing available electricity and gas options, reviewing contract terms and understanding the full costs involved.\n\nThe objective is simple: establish whether there's a more suitable or competitive arrangement for {company}.\n\nWould you like us to take a look?\n\nWhat changes are you noticing in your energy costs, and where would a closer review be useful?\n\nKind regards,\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "684b1c71-8e83-45b6-901a-49563d987e36",
+    "kind": "energy",
+    "name": "Energy email 9",
+    "subject": "Something important about business energy contracts...",
+    "body": "Hi {first_name},\n\nThere's an important difference between domestic and commercial energy.\n\nThe domestic energy price cap does not generally protect businesses on commercial energy contracts.\n\nThis makes it particularly important to understand your agreed unit rates, standing charges, renewal conditions and contract terms.\n\nIt's also worth understanding any broker fees or commission associated with a new agreement.\n\nHave you reviewed your current arrangement recently?\n\nWhat would you like to understand about your renewal offer before deciding what to do next?\n\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "43ab9a71-9007-4f53-ad32-cabe84a7e648",
+    "kind": "energy",
+    "name": "Energy email 10",
+    "subject": "Could a small difference make a big impact on your energy costs?",
+    "body": "Hi {first_name},\n\nHere's something worth thinking about.\n\nIf a business uses 50,000 kWh of electricity annually, a difference of just 1p per kWh represents £500 over a year.\n\nOf course, actual savings depend on consumption, standing charges, contract terms and the rates available.\n\nBut it demonstrates why reviewing your energy agreement can be worthwhile.\n\nWould you be interested in comparing your current rates?\n\nWhat questions are on your mind about comparing suppliers, and how could we make that easier for you?\n\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "8da6a75e-0027-4831-907b-8b8048009860",
+    "kind": "energy",
+    "name": "Energy email 11",
+    "subject": "Have you looked at your next energy contract yet?",
+    "body": "Hi {first_name},\n\nA quick reminder about something that can easily get overlooked.\n\nIf {company}'s electricity or gas agreement is approaching its renewal date, it may be worth exploring alternative options ahead of time.\n\nWaiting until the last minute can leave you with less time to compare suppliers and understand the available contract terms.\n\nHave you started looking at your next agreement yet?\n\nHappy to help if you haven't.\n\nWhat would make an energy review useful for your business at the moment?\n\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "bf1f644f-e247-41e3-8305-4301a21c3272",
+    "kind": "energy",
+    "name": "Energy email 12",
+    "subject": "Am I missing the mark with this, {first_name}?",
+    "body": "Hi {first_name},\n\nI've reached out a couple of times regarding {company}'s electricity and gas arrangements.\n\nI appreciate that managing energy contracts may not be a priority right now.\n\nI just wanted to understand whether:\n\nYou're happy with your current supplier.\n\nYour contract isn't due for renewal yet.\n\nYou'd be open to exploring alternative options.\n\nNo pressure either way. I'd rather understand whether this is relevant than keep sending unnecessary emails.\n\nHow do your current energy arrangements fit your needs, and what support would be helpful from here?\n\nBest regards,\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  },
+  {
+    "id": "3cf2fb96-e1c1-4795-bd5e-935c5114a32f",
+    "kind": "energy",
+    "name": "Energy email 13",
+    "subject": "Should we leave your energy contract as it is?",
+    "body": "Hi {first_name},\n\nI'll make this my final follow-up.\n\nThe reason I contacted you was to see whether there might be an opportunity for {company} to improve its current electricity or gas arrangements.\n\nYou may already have a competitive deal, but without comparing, it's difficult to know for certain.\n\nIf you'd like us to explore the available options, simply reply with REVIEW and we can discuss the next steps.\n\nIf it's not relevant, no problem. I won't continue following up.\n\nHow would you like to leave things for now, and what would make a future energy review useful to you?\n\nAll the best,\n{caller_name}\nServing Foxes\nCall: 02080979100\nwww.servingfoxes.co.uk"
+  }
+]

@@ -1,0 +1,2 @@
+ALTER TABLE public.company_reactions DROP CONSTRAINT company_reactions_emoji_check;
+ALTER TABLE public.company_reactions ADD CONSTRAINT company_reactions_emoji_check CHECK (emoji IN ('🌟','👏','💪','🚀','🤝','🌱','🦄','🍿','🔥','🎯','🏆','💎','✨','🙌','💚','😊','🧠','🎉'));

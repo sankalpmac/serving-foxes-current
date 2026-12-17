@@ -1,0 +1,5 @@
+DO $$ DECLARE definition text; BEGIN SELECT pg_get_functiondef(oid) INTO definition FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname='weekly_achievements'; IF definition IS NULL THEN RAISE EXCEPTION 'Achievement reader missing'; END IF; definition:=replace(definition,'''confirmed_full'',coalesce(c.total,0)>=2','''confirmed_full'',coalesce(c.total,0)>=3,''confirmed_progress'',least(1.0,coalesce(c.total,0)::numeric/3)'); definition:=replace(definition,'''confirmed_target'',2','''confirmed_target'',3'); EXECUTE definition; END $$;
+ALTER TABLE public.daily_achievements DROP CONSTRAINT daily_achievements_confirmed_target_check;
+ALTER TABLE public.daily_achievements ALTER COLUMN confirmed_target SET DEFAULT 3;
+UPDATE public.daily_achievements SET confirmed_target=3 WHERE confirmed_target=2;
+ALTER TABLE public.daily_achievements ADD CONSTRAINT daily_achievements_confirmed_target_check CHECK(confirmed_target=3);

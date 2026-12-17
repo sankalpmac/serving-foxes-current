@@ -1,0 +1,1 @@
+COMMENT ON FUNCTION public.csv_delete_preview(uuid) IS 'Preview counts for deleting a CSV with its leads; re-applied after the 11 Oct database restore.';

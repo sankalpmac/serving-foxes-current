@@ -1,0 +1,1 @@
+COMMENT ON FUNCTION public.csv_delete_step(uuid, integer) IS 'Batched CSV-and-leads delete; re-applied after the 13 Oct database restore.';

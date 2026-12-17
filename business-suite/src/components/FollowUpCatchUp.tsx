@@ -1,0 +1,18 @@
+import { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { supabase } from '@/integrations/supabase/client';
+import { catchUpFollowUps } from '@/lib/follow-up-engine.functions';
+import { PRODUCTS, PRODUCT_LABEL, type Process } from '@/lib/follow-up-engine';
+
+export function CatchUpControl(){
+ const [open,setOpen]=useState(false);const [caller,setCaller]=useState('all');const [product,setProduct]=useState<Process>('funding');const [cap,setCap]=useState(40);const [busy,setBusy]=useState(false);const [preview,setPreview]=useState<{leads:number;working_days:number}|null>(null);const run=useServerFn(catchUpFollowUps);const qc=useQueryClient();
+ const {data:callers=[]}=useQuery({queryKey:['follow-up','catchup-callers'],enabled:open,queryFn:async()=>{const r=await supabase.from('profiles').select('id,full_name,email').eq('status','approved');if(r.error)throw r.error;return r.data;}});
+ return <><Button variant="outline" size="sm" onClick={()=>setOpen(true)}>Catch-up</Button><Dialog open={open} onOpenChange={setOpen}><DialogContent><DialogHeader><DialogTitle>Plan overdue catch-up</DialogTitle><DialogDescription>Called prospects only, oldest first. Existing progress and assignments stay in place. No messages are sent by this action.</DialogDescription></DialogHeader><Label>Caller</Label><Select value={caller} onValueChange={v=>{setCaller(v);setPreview(null);}}><SelectTrigger><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">All callers</SelectItem>{callers.map(c=><SelectItem key={c.id} value={c.id}>{c.full_name??c.email}</SelectItem>)}</SelectContent></Select><Label>Process for prospects without a tag</Label><Select value={product} onValueChange={v=>{setProduct(v as Process);setPreview(null);}}><SelectTrigger><SelectValue/></SelectTrigger><SelectContent>{PRODUCTS.map(p=><SelectItem key={p} value={p}>{PRODUCT_LABEL[p]}</SelectItem>)}</SelectContent></Select><Label htmlFor="catchup-cap">Tasks per caller per working day</Label><Input id="catchup-cap" type="number" min={4} max={1000} value={cap} onChange={e=>{setCap(Number(e.target.value));setPreview(null);}}/><Button disabled={busy||cap<4||cap>1000} variant="outline" onClick={async()=>{setBusy(true);try{setPreview(await run({data:{product,cap,...(caller==='all'?{}:{caller})}}));}catch(e){toast.error(e instanceof Error?e.message:'Preview unavailable');}finally{setBusy(false);}}}>Preview catch-up</Button>{preview&&<><p className="font-semibold">{preview.leads} leads, finishing in {preview.working_days} working days</p><Button disabled={busy||!preview.leads} onClick={async()=>{setBusy(true);try{const result=await run({data:{product,cap,confirm:true,...(caller==='all'?{}:{caller})}});toast.success(`${result.leads} prospects planned · ${result.skipped.length} skipped · nothing sent`);void qc.invalidateQueries({queryKey:['follow-up']});setOpen(false);}catch(e){toast.error(e instanceof Error?e.message:'Catch-up was not saved');}finally{setBusy(false);}}}>Confirm catch-up</Button></>}</DialogContent></Dialog></>;
+}

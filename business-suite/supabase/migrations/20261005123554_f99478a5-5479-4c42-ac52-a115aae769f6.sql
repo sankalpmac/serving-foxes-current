@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.member_performance(uuid, text) FROM PUBLIC, anon;

@@ -1,0 +1,12 @@
+import { describe,it,expect,vi,afterEach } from 'vitest';
+import { whatsappRequest,recoverWhatsApp,whatsappTemplates } from './whatsapp.server';
+vi.mock('./funding-whatsapp-confirmation.server',()=>({processFundingWhatsAppConfirmations:vi.fn()}));
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '@/integrations/supabase/types';
+afterEach(()=>{vi.unstubAllGlobals();vi.unstubAllEnvs();});
+describe('WhatsApp delivery safety',()=>{
+ it('combines concurrent template checks and reuses a five-minute result',async()=>{vi.stubEnv('LOVABLE_API_KEY','test');vi.stubEnv('WHATSAPP_API_KEY','cache-test');const fetch=vi.fn().mockResolvedValue(new Response(JSON.stringify({data:[]}),{status:200}));vi.stubGlobal('fetch',fetch);await Promise.all([whatsappTemplates(),whatsappTemplates()]);await whatsappTemplates();expect(fetch).toHaveBeenCalledTimes(1);});
+ it('retains provider status and body on rejection',async()=>{vi.stubEnv('LOVABLE_API_KEY','test');vi.stubEnv('WHATSAPP_API_KEY','test');vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response('Template not approved',{status:400})));const log=vi.spyOn(console,'error').mockImplementation(()=>{});await expect(whatsappRequest('/messages',{},{numberId:'out',inbound:false,__checked:true})).rejects.toThrow('WhatsApp [400]: Template not approved');log.mockRestore();});
+ it('refuses any send without a verified sending number',async()=>{const f=vi.fn();vi.stubGlobal('fetch',f);await expect(whatsappRequest('/messages',{})).rejects.toThrow(/no verified sending number/);expect(f).not.toHaveBeenCalled();});
+ it('recovers bounded pending deliveries and reconciles unmatched statuses',async()=>{const rpc=vi.fn().mockResolvedValue({error:null});const limit=vi.fn().mockResolvedValueOnce({data:[{delivery_id:'pending'}],error:null}).mockResolvedValueOnce({data:[],error:null});const chain={select:vi.fn().mockReturnThis(),not:vi.fn().mockReturnThis(),is:vi.fn().mockReturnThis(),lte:vi.fn().mockReturnThis(),order:vi.fn().mockReturnThis(),limit};const db={from:vi.fn().mockReturnValue(chain),rpc} as unknown as SupabaseClient<Database>;await recoverWhatsApp(db);expect(limit).toHaveBeenCalledWith(3);expect(rpc).toHaveBeenCalledWith('whatsapp_process_delivery',{_delivery_id:'pending'});expect(rpc).toHaveBeenCalledWith('whatsapp_reconcile');});
+});

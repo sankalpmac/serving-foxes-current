@@ -1,0 +1,2 @@
+ALTER TABLE public.inbound_items DROP CONSTRAINT IF EXISTS inbound_items_label_check;
+ALTER TABLE public.inbound_items ADD CONSTRAINT inbound_items_label_check CHECK (label IN ('Positive','Amber','New','Director confirmed'));

@@ -1,0 +1,1 @@
+export default { resolve: { alias: { '@': new URL('./src', import.meta.url).pathname } }, test: { include: ['src/lib/voiso.functions.test.ts', 'src/lib/voiso-calls.test.ts'] } };

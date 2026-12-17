@@ -1,0 +1,1385 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791465918292,
+      "tag": "0000_email_finder_leads_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791466984232,
+      "tag": "0001_email_finder_requires_empty_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791483202544,
+      "tag": "0002_search_leads_returns_extra_emails",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791484412721,
+      "tag": "0003_search_leads_fix_text_search",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791485162293,
+      "tag": "0004_csv_fill_websites",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791485191250,
+      "tag": "0005_existing_phones",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1791487479000,
+      "tag": "0006_email_finder_no_real_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1791487556507,
+      "tag": "0007_search_leads_restore_full_no_real_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1791488086784,
+      "tag": "0008_lead_email_health",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1791877996708,
+      "tag": "0009_protect_leads_from_delete",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1791878255086,
+      "tag": "0010_search_leads_followup_queue_filter",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1791900895629,
+      "tag": "0011_csv_source_analytics",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1791974228482,
+      "tag": "0012_duplicate_phone_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1791974435236,
+      "tag": "0013_fix_duplicate_groups_sum_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1791976338336,
+      "tag": "0014_csv_scoped_duplicates",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1791980295977,
+      "tag": "0015_csv_delete_with_leads",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1792418589949,
+      "tag": "0016_restore_backup_insert_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1792697308453,
+      "tag": "0017_reapply_restore_backup_after_db_restore",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1792697752890,
+      "tag": "0018_reapply_restore_backup_after_oct14_restore",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1792698364674,
+      "tag": "0019_reapply_features_after_oct13_restore",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1792699377569,
+      "tag": "0020_reapply_features_after_oct12_restore",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1792699785668,
+      "tag": "0021_reapply_features_after_oct11_restore",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1792700190221,
+      "tag": "0022_reapply_features_after_oct10_restore",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1792701073403,
+      "tag": "0023_reapply_features_after_oct9_restore_fast_backup_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1792956301057,
+      "tag": "0024_add_senior_consultant_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1792956439342,
+      "tag": "0025_senior_consultant_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1792957121327,
+      "tag": "0026_add_hr_consultant_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1792957161843,
+      "tag": "0027_hr_consultant_and_senior_consultant_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1793007313654,
+      "tag": "0028_lead_emails_funding_energy",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1793291604907,
+      "tag": "0029_multiple_email_templates",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1793302902816,
+      "tag": "0030_attendance_statuses_and_violations",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1793303224759,
+      "tag": "0031_restore_allows_attendance_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1793378305599,
+      "tag": "0032_lemlist_replies",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1793388533129,
+      "tag": "0033_members_read_own_violations",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1793392146645,
+      "tag": "0034_voiso_real_calls_and_callback_dates",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1793429725083,
+      "tag": "0035_analytics_admin_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1793448611375,
+      "tag": "0036_performance_follow_up_boxes",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1793449422393,
+      "tag": "0037_lock_assignment_while_follow_up_waiting",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1793610045677,
+      "tag": "0038_member_notification_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1793631484094,
+      "tag": "0039_hr_views_team_attendance_performance",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1793982827076,
+      "tag": "0040_lemlist_lead_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1794034436145,
+      "tag": "0041_analytics_period_filter",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1794035533278,
+      "tag": "0042_analytics_all_time",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1794035717714,
+      "tag": "0043_analytics_all_time_entry",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1794334187852,
+      "tag": "0044_disable_auto_logout",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1794671280279,
+      "tag": "0045_companies_house_feed",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1794671568014,
+      "tag": "0046_companies_house_single_claim",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1794672078793,
+      "tag": "0047_restrict_ai_usage_log_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1794685389878,
+      "tag": "0048_ch_director_contact_qualification",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1794685471932,
+      "tag": "0049_ch_phone_dedup_push",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1794689759863,
+      "tag": "0050_ch_verified_website_contacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1794691066945,
+      "tag": "0051_ch_officer_fallback_error_retries",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1794944917984,
+      "tag": "0052_whatsapp_inbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1794945757551,
+      "tag": "0053_secure_selected_backup_and_search_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1794950232674,
+      "tag": "0055_no_email_admin_claim",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1794950680807,
+      "tag": "0056_shift_corrections_hr_admin_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1794985117980,
+      "tag": "0057_lead_contact_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1794985231987,
+      "tag": "0058_lead_contact_permission_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1795006804707,
+      "tag": "0059_personal_email_templates",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1795017460902,
+      "tag": "0060_email_template_attachments",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1795017739112,
+      "tag": "0061_email_attachment_path_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1795020134654,
+      "tag": "0062_explicit_email_attachment_read_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1795039133830,
+      "tag": "0063_funding_followup_sequence",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1795040616167,
+      "tag": "0064_whatsapp_workbook_sequence",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1795041007141,
+      "tag": "0065_member_email_editing_and_context",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1795041679515,
+      "tag": "0066_performance_followup_pages",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1795041913050,
+      "tag": "0067_fast_followup_completion_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1795043895161,
+      "tag": "0068_retain_followups_for_thirteen_attempts",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1795043920184,
+      "tag": "0069_protect_followup_attempt_counters",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1795043995770,
+      "tag": "0070_stop_sequences_after_followup_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1795044308491,
+      "tag": "0071_expanded_modules_monthly_results",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1795044383817,
+      "tag": "0072_company_outreach_templates_and_claims",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1795044491373,
+      "tag": "0073_consultant_finder_writeback",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1795045871378,
+      "tag": "0074_cross_channel_prospect_opt_out",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1795046011829,
+      "tag": "0075_propagate_contact_preferences_and_guard_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1795046225209,
+      "tag": "0076_index_contact_opt_out_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1795046490952,
+      "tag": "0077_allow_authenticated_followup_completion_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1795047249496,
+      "tag": "0078_active_prospect_followup_lists",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1795048678427,
+      "tag": "0079_durable_sms_followups",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1795049806421,
+      "tag": "0080_five_sms_per_prospect",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1795050985140,
+      "tag": "0081_private_daily_company_reactions",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1795051671708,
+      "tag": "0082_daily_member_emoji_points",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1795051986407,
+      "tag": "0083_dated_points_notepad",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1795052557967,
+      "tag": "0084_expand_company_reaction_choices",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1795053225997,
+      "tag": "0085_admin_only_email_finder",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1795053650254,
+      "tag": "0086_agent_private_prospect_schedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1795089431125,
+      "tag": "0087_admin_add_warm_flow_lead",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1795100100643,
+      "tag": "0088_funding_whatsapp_confirm_reply_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1795118209661,
+      "tag": "0089_unified_follow_up_engine",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1795118473351,
+      "tag": "0090_follow_up_hub_and_configuration",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1795118657989,
+      "tag": "0091_follow_up_enrolment_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1795118987315,
+      "tag": "0092_follow_up_send_and_call_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1795119048414,
+      "tag": "0093_separate_shared_follow_up_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1795119151504,
+      "tag": "0094_follow_up_reply_and_legacy_isolation",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1795119225310,
+      "tag": "0095_follow_up_test_phone_and_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1795119606071,
+      "tag": "0096_follow_up_upcoming_and_cap_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1795119876024,
+      "tag": "0097_follow_up_terminal_and_delete_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1795120011482,
+      "tag": "0098_called_only_follow_up_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1795120373767,
+      "tag": "0099_follow_up_shared_clock_and_catchup",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1795120417633,
+      "tag": "0100_follow_up_due_channels_and_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1795120523381,
+      "tag": "0101_follow_up_clock_reservation_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1795120612874,
+      "tag": "0102_follow_up_variant_rotation_and_task_packing",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1795120732158,
+      "tag": "0103_follow_up_catchup_selected_cap",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1795120968923,
+      "tag": "0104_follow_up_lead_consent_and_block_reasons",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1795120997388,
+      "tag": "0105_follow_up_consent_phone_format",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1795121163248,
+      "tag": "0106_follow_up_consent_record_five_slots",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1795121234139,
+      "tag": "0107_follow_up_task_creation_fairness",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1795122339910,
+      "tag": "0108_follow_up_process_values",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1795122392963,
+      "tag": "0109_follow_up_process_tracks_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1795122500315,
+      "tag": "0110_follow_up_process_enrolment_and_switching",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1795122573620,
+      "tag": "0111_follow_up_track_views_and_ingestion",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1795122689845,
+      "tag": "0112_follow_up_process_schedule_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1795122853854,
+      "tag": "0113_follow_up_process_backup_and_catchup",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1795125487029,
+      "tag": "0114_inbound_sources_routing",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1795126002595,
+      "tag": "0115_remove_negative_reply_stop",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1795126046367,
+      "tag": "0116_negative_reply_no_effect",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1795127241463,
+      "tag": "0117_lead_whatsapp_continue_on_inbound",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1795127637058,
+      "tag": "0118_inbound_pipeline_order",
+      "breakpoints": true
+    },
+    {
+      "idx": 119,
+      "version": "7",
+      "when": 1795127999749,
+      "tag": "0119_warm_flow_director_confirmation",
+      "breakpoints": true
+    },
+    {
+      "idx": 120,
+      "version": "7",
+      "when": 1795128380699,
+      "tag": "0120_director_confirm_template_wording",
+      "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1795129112108,
+      "tag": "0121_director_concern_message",
+      "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "7",
+      "when": 1795129386490,
+      "tag": "0122_warm_flow_named_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "7",
+      "when": 1795129541931,
+      "tag": "0123_warm_flow_concern_answers",
+      "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1795129671340,
+      "tag": "0124_inbound_label_director_confirmed",
+      "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "7",
+      "when": 1795129750301,
+      "tag": "0125_warm_flow_replies_and_bills",
+      "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1795130212289,
+      "tag": "0126_meta_forms_import_priority",
+      "breakpoints": true
+    },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1795135533894,
+      "tag": "0127_security_role_checks_and_bills",
+      "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1795135952969,
+      "tag": "0128_scope_follow_up_lead_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1795163591423,
+      "tag": "0129_whatsapp_per_number_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1795163776335,
+      "tag": "0130_whatsapp_number_processing_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1795270479812,
+      "tag": "0131_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1795273012878,
+      "tag": "0132_all_outbound_prospect_dropdown",
+      "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1795273673033,
+      "tag": "0133_bounded_outbound_dropdown_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1795275985111,
+      "tag": "0134_match_prospect_filter_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 135,
+      "version": "7",
+      "when": 1795447526600,
+      "tag": "0135_warm_flow_admin_selected_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1795448639333,
+      "tag": "0136_analytics_original_caller_credit",
+      "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1795448748266,
+      "tag": "0137_analytics_caller_all_time_defaults",
+      "breakpoints": true
+    },
+    {
+      "idx": 138,
+      "version": "7",
+      "when": 1795449048690,
+      "tag": "0138_caller_credit_across_performance_and_inbound",
+      "breakpoints": true
+    },
+    {
+      "idx": 139,
+      "version": "7",
+      "when": 1795477544994,
+      "tag": "0139_private_member_channel_reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1795478138737,
+      "tag": "0140_reminder_manual_email_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 141,
+      "version": "7",
+      "when": 1795482199561,
+      "tag": "0141_member_channel_limits_and_email_screening",
+      "breakpoints": true
+    },
+    {
+      "idx": 142,
+      "version": "7",
+      "when": 1795482421309,
+      "tag": "0142_channel_approval_rechecks",
+      "breakpoints": true
+    },
+    {
+      "idx": 143,
+      "version": "7",
+      "when": 1795482568052,
+      "tag": "0143_one_call_approval_without_extra_conditions",
+      "breakpoints": true
+    },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1795482643083,
+      "tag": "0144_atomic_thirteen_call_reservations",
+      "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1795482916937,
+      "tag": "0145_member_inbound_outbound_process_assignments",
+      "breakpoints": true
+    },
+    {
+      "idx": 146,
+      "version": "7",
+      "when": 1795493221796,
+      "tag": "0146_growth_scheme_acknowledgements",
+      "breakpoints": true
+    },
+    {
+      "idx": 147,
+      "version": "7",
+      "when": 1795493450679,
+      "tag": "0147_growth_scheme_preview_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "7",
+      "when": 1795494538654,
+      "tag": "0148_growth_scheme_once_per_person",
+      "breakpoints": true
+    },
+    {
+      "idx": 149,
+      "version": "7",
+      "when": 1795494598475,
+      "tag": "0149_growth_scheme_weekly_shift_notice",
+      "breakpoints": true
+    },
+    {
+      "idx": 150,
+      "version": "7",
+      "when": 1795494644490,
+      "tag": "0150_growth_scheme_exclude_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1795494926797,
+      "tag": "0151_growth_scheme_nine_hour_shift",
+      "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1795534645192,
+      "tag": "0152_customer_support_storage",
+      "breakpoints": true
+    },
+    {
+      "idx": 153,
+      "version": "7",
+      "when": 1795534746220,
+      "tag": "0153_customer_support_rpc",
+      "breakpoints": true
+    },
+    {
+      "idx": 154,
+      "version": "7",
+      "when": 1795534900303,
+      "tag": "0154_support_system_activity_attribution",
+      "breakpoints": true
+    },
+    {
+      "idx": 155,
+      "version": "7",
+      "when": 1795537360946,
+      "tag": "0155_support_contact_email_assignment",
+      "breakpoints": true
+    },
+    {
+      "idx": 156,
+      "version": "7",
+      "when": 1795576337248,
+      "tag": "0156_sms_customer_agreement_time",
+      "breakpoints": true
+    },
+    {
+      "idx": 157,
+      "version": "7",
+      "when": 1795576914148,
+      "tag": "0157_retain_all_interested_followups",
+      "breakpoints": true
+    },
+    {
+      "idx": 158,
+      "version": "7",
+      "when": 1795577860550,
+      "tag": "0158_daily_weekly_achievements",
+      "breakpoints": true
+    },
+    {
+      "idx": 159,
+      "version": "7",
+      "when": 1795577987736,
+      "tag": "0159_confirmed_reply_achievements",
+      "breakpoints": true
+    },
+    {
+      "idx": 160,
+      "version": "7",
+      "when": 1795578044596,
+      "tag": "0160_confirmation_reply_wording_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 161,
+      "version": "7",
+      "when": 1795578297377,
+      "tag": "0161_confirmed_progress_bar",
+      "breakpoints": true
+    },
+    {
+      "idx": 162,
+      "version": "7",
+      "when": 1795579336801,
+      "tag": "0162_team_leader_followup_reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 163,
+      "version": "7",
+      "when": 1795579407413,
+      "tag": "0163_follow_up_date_engagement_rule",
+      "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1795579494090,
+      "tag": "0164_follow_up_date_rule_same_write",
+      "breakpoints": true
+    },
+    {
+      "idx": 165,
+      "version": "7",
+      "when": 1795580716097,
+      "tag": "0165_whole_prospect_followup_escalation",
+      "breakpoints": true
+    },
+    {
+      "idx": 166,
+      "version": "7",
+      "when": 1795604457735,
+      "tag": "0166_super_admin_masked_lead_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 167,
+      "version": "7",
+      "when": 1795624004675,
+      "tag": "0167_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 168,
+      "version": "7",
+      "when": 1795624853551,
+      "tag": "0168_approval_sender_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 169,
+      "version": "7",
+      "when": 1795695847296,
+      "tag": "0169_cache_csv_read_access_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 170,
+      "version": "7",
+      "when": 1796217627861,
+      "tag": "0170_admin_only_lead_contact_edits",
+      "breakpoints": true
+    },
+    {
+      "idx": 171,
+      "version": "7",
+      "when": 1796218444739,
+      "tag": "0171_restore_assigned_lead_contact_edits",
+      "breakpoints": true
+    },
+    {
+      "idx": 172,
+      "version": "7",
+      "when": 1796568872575,
+      "tag": "0172_lead_parser_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "7",
+      "when": 1796576553271,
+      "tag": "0173_retain_open_conversations_and_saved_whatsapp_numbers",
+      "breakpoints": true
+    },
+    {
+      "idx": 174,
+      "version": "7",
+      "when": 1796576620721,
+      "tag": "0174_null_safe_saved_whatsapp_recipient",
+      "breakpoints": true
+    },
+    {
+      "idx": 175,
+      "version": "7",
+      "when": 1796579361832,
+      "tag": "0175_followups_only_interested_callback_busy",
+      "breakpoints": true
+    },
+    {
+      "idx": 176,
+      "version": "7",
+      "when": 1796579707502,
+      "tag": "0176_followups_strict_and_no_answer_recycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 177,
+      "version": "7",
+      "when": 1796580184552,
+      "tag": "0177_recycle_no_answer_busy_to_other_member",
+      "breakpoints": true
+    },
+    {
+      "idx": 178,
+      "version": "7",
+      "when": 1796580217717,
+      "tag": "0178_recycle_leads_override_past_dates",
+      "breakpoints": true
+    },
+    {
+      "idx": 179,
+      "version": "7",
+      "when": 1796581937439,
+      "tag": "0179_prospect_channel_results",
+      "breakpoints": true
+    },
+    {
+      "idx": 180,
+      "version": "7",
+      "when": 1796589204846,
+      "tag": "0180_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "7",
+      "when": 1796592508236,
+      "tag": "0181_member_prospect_replies",
+      "breakpoints": true
+    },
+    {
+      "idx": 182,
+      "version": "7",
+      "when": 1796603244367,
+      "tag": "0182_parser_failed_leads_archive_and_resumable_queue",
+      "breakpoints": true
+    },
+    {
+      "idx": 183,
+      "version": "7",
+      "when": 1796603489108,
+      "tag": "0183_parser_archive_operational_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 184,
+      "version": "7",
+      "when": 1796603744345,
+      "tag": "0184_parser_smaller_bounded_batches",
+      "breakpoints": true
+    },
+    {
+      "idx": 185,
+      "version": "7",
+      "when": 1796604066848,
+      "tag": "0185_parser_timeout_safe_batch_size",
+      "breakpoints": true
+    },
+    {
+      "idx": 186,
+      "version": "7",
+      "when": 1796604475736,
+      "tag": "0186_support_crm_pipeline_one_off_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 187,
+      "version": "7",
+      "when": 1796610946122,
+      "tag": "0187_hide_prior_lead_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 188,
+      "version": "7",
+      "when": 1796610970681,
+      "tag": "0188_hide_prior_history_policy_speed",
+      "breakpoints": true
+    },
+    {
+      "idx": 189,
+      "version": "7",
+      "when": 1796614173275,
+      "tag": "0189_support_voiso_twilio_actions",
+      "breakpoints": true
+    },
+    {
+      "idx": 190,
+      "version": "7",
+      "when": 1796614384675,
+      "tag": "0190_support_explicit_whatsapp_number",
+      "breakpoints": true
+    },
+    {
+      "idx": 191,
+      "version": "7",
+      "when": 1796730074257,
+      "tag": "0191_parser_four_workers",
+      "breakpoints": true
+    },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1796828707392,
+      "tag": "0192_keep_busy_followups_with_member",
+      "breakpoints": true
+    },
+    {
+      "idx": 193,
+      "version": "7",
+      "when": 1796902753618,
+      "tag": "0193_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 194,
+      "version": "7",
+      "when": 1796915889760,
+      "tag": "0194_holidays_and_leaves",
+      "breakpoints": true
+    },
+    {
+      "idx": 195,
+      "version": "7",
+      "when": 1797270184478,
+      "tag": "0195_interested_leads_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 196,
+      "version": "7",
+      "when": 1797322862642,
+      "tag": "0196_analytics_called_still_assigned",
+      "breakpoints": true
+    },
+    {
+      "idx": 197,
+      "version": "7",
+      "when": 1797337522441,
+      "tag": "0197_interested_leads_senior_consultants",
+      "breakpoints": true
+    }
+  ]
+}

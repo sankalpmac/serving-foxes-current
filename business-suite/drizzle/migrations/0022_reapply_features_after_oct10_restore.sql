@@ -1,0 +1,1 @@
+COMMENT ON FUNCTION public.csv_delete_begin(uuid) IS 'Starts a resumable CSV-and-leads delete; re-applied after the 10 Oct database restore.';

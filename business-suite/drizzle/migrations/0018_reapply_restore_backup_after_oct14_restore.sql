@@ -1,0 +1,1 @@
+COMMENT ON FUNCTION public.restore_backup_batch(text, jsonb) IS 'Admin-only insert-only restore of platform backup batches; re-applied after the 14 Oct database restore.';

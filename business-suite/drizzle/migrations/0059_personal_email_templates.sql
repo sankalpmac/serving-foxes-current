@@ -1,0 +1,11 @@
+ALTER TABLE public.email_templates ADD COLUMN owner_id uuid REFERENCES public.profiles(id) ON DELETE CASCADE;
+CREATE INDEX email_templates_owner_kind ON public.email_templates(owner_id, kind, sort_order);
+DROP POLICY "approved read email templates" ON public.email_templates;
+DROP POLICY "admin writes email templates" ON public.email_templates;
+CREATE POLICY "approved read shared or own templates" ON public.email_templates FOR SELECT TO authenticated USING (public.is_approved((select auth.uid())) AND (owner_id IS NULL OR owner_id = (select auth.uid())));
+CREATE POLICY "admin writes shared templates" ON public.email_templates FOR ALL TO authenticated USING (owner_id IS NULL AND public.is_approved((select auth.uid())) AND public.has_role((select auth.uid()), 'admin')) WITH CHECK (owner_id IS NULL AND public.is_approved((select auth.uid())) AND public.has_role((select auth.uid()), 'admin'));
+CREATE POLICY "approved manage own templates" ON public.email_templates FOR ALL TO authenticated USING (owner_id = (select auth.uid()) AND public.is_approved((select auth.uid()))) WITH CHECK (owner_id = (select auth.uid()) AND public.is_approved((select auth.uid())));
+CREATE FUNCTION public.guard_email_template_owner() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN IF NEW.owner_id IS DISTINCT FROM OLD.owner_id THEN RAISE EXCEPTION 'Template ownership cannot be changed'; END IF; RETURN NEW; END; $$;
+CREATE TRIGGER email_template_owner_immutable BEFORE UPDATE ON public.email_templates FOR EACH ROW EXECUTE FUNCTION public.guard_email_template_owner();
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.email_templates TO authenticated;
+GRANT ALL ON public.email_templates TO service_role;

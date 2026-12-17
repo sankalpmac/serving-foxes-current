@@ -1,0 +1,1 @@
+- /assistant uses its own minimal full-screen layout with the approved-account and module checks, keeping the chatbot outside Suite navigation.

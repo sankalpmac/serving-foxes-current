@@ -1,0 +1,18 @@
+{
+  "_status": "SUBMITTED to Meta 2026-11-19 22:48 UTC on the WhatsApp account of +44 7733 824096; template id 1810226153576647; PENDING. Nothing is sent until APPROVED.",
+  "name": "sf_warm_flow_director_confirm",
+  "language": "en_GB",
+  "category": "MARKETING",
+  "components": [
+    {
+      "type": "BODY",
+      "text": "Hi {{1}}, this is {{2}} from Serving Foxes. Congratulations on your new company, {{3}}! You are the director, right? Please tap Yes or No below.",
+      "example": { "body_text": [["Sarah", "our new business accounts team", "Greenfield Consulting Ltd"]] }
+    },
+    { "type": "BUTTONS", "buttons": [
+      { "type": "QUICK_REPLY", "text": "Yes, I'm a director" },
+      { "type": "QUICK_REPLY", "text": "No" },
+      { "type": "QUICK_REPLY", "text": "Stop messages" }
+    ] }
+  ]
+}

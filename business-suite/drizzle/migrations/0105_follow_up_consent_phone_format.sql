@@ -1,0 +1,1 @@
+DO $$ DECLARE d text;BEGIN SELECT pg_get_functiondef('public.follow_up_lead_sms_consent(uuid,text)'::regprocedure) INTO d;d:=replace(d,'p:=public.norm_phone(l.phone);','p:=regexp_replace(coalesce(l.phone,''''),''[^0-9]'','''',''g'');');EXECUTE d;END $$;

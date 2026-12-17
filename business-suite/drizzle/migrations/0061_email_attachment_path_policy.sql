@@ -1,0 +1,6 @@
+DROP POLICY "email template file reads" ON storage.objects;
+DROP POLICY "email template file uploads" ON storage.objects;
+DROP POLICY "email template file deletes" ON storage.objects;
+CREATE POLICY "email template file reads" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'email-template-files' AND EXISTS (SELECT 1 FROM public.email_templates t WHERE t.id::text = (storage.foldername(storage.objects.name))[2]));
+CREATE POLICY "email template file uploads" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'email-template-files' AND (storage.foldername(storage.objects.name))[1] = auth.uid()::text AND EXISTS (SELECT 1 FROM public.email_templates t WHERE t.id::text = (storage.foldername(storage.objects.name))[2] AND (t.owner_id = auth.uid() OR (t.owner_id IS NULL AND public.has_role(auth.uid(), 'admin'::public.app_role)))));
+CREATE POLICY "email template file deletes" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'email-template-files' AND (storage.foldername(storage.objects.name))[1] = auth.uid()::text AND EXISTS (SELECT 1 FROM public.email_templates t WHERE t.id::text = (storage.foldername(storage.objects.name))[2] AND (t.owner_id = auth.uid() OR (t.owner_id IS NULL AND public.has_role(auth.uid(), 'admin'::public.app_role)))));

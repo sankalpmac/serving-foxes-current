@@ -1,0 +1,1 @@
+ALTER TABLE public.hiring_config ADD COLUMN status_options TEXT[] NOT NULL DEFAULT ARRAY['new','invited','interviewed','offer','hired','rejected'];

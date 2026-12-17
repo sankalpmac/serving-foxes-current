@@ -1,0 +1,1 @@
+DO $$ DECLARE d text;BEGIN SELECT pg_get_functiondef('public.follow_up_lead_sms_consent(uuid,text)'::regprocedure) INTO d;d:=replace(d,'''[]''','''["","","","",""]''');EXECUTE d;SELECT pg_get_functiondef('public.follow_up_record_consent(uuid,text,text)'::regprocedure) INTO d;d:=replace(d,'''[]''','''["","","","",""]''');EXECUTE d;END $$;

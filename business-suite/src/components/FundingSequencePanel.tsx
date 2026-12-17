@@ -1,0 +1,20 @@
+import { useQuery,useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { useState } from 'react';
+import { Send,Download,RefreshCw } from 'lucide-react';
+import { toast } from 'sonner';
+import { supabase } from '@/integrations/supabase/client';
+import { installFundingFollowups,submitFundingWhatsApp } from '@/lib/funding-followups.functions';
+import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
+export function FundingSequencePanel({whatsapp=false}:{whatsapp?:boolean}){
+ const qc=useQueryClient();const install=useServerFn(installFundingFollowups);const submit=useServerFn(submitFundingWhatsApp);const [busy,setBusy]=useState(false);
+ const query=useQuery({queryKey:['funding-sequence'],queryFn:async()=>{const [settings,steps,runs]=await Promise.all([supabase.from('funding_sequence_settings').select('*').eq('id',1).maybeSingle(),supabase.from('funding_sequence_steps').select('*').order('step'),supabase.from('funding_sequence_runs').select('id,state,last_error').in('state',['blocked','unresolved']).limit(20)]);if(settings.error||steps.error||runs.error)throw settings.error||steps.error||runs.error;return {settings:settings.data,steps:steps.data,runs:runs.data};}});
+ return <section className="space-y-3 border-b border-border pb-4"><div className="flex flex-wrap items-center gap-3"><h3 className="font-semibold">Funding follow-ups</h3>{!whatsapp&&query.data?.settings?<><Switch id="funding-auto" checked={query.data.settings.enabled} onCheckedChange={async enabled=>{const r=await supabase.from('funding_sequence_settings').update({enabled}).eq('id',1);if(r.error)toast.error(r.error.message);else void qc.invalidateQueries({queryKey:['funding-sequence']});}}/><Label htmlFor="funding-auto">Automatic emails</Label></>:null}<Button variant="ghost" size="icon" title="Refresh follow-ups" onClick={()=>void query.refetch()}><RefreshCw className="size-4"/></Button></div>
+ {query.error?<p role="alert" className="text-destructive">{query.error.message}</p>:null}
+ {!query.data?.steps.length?<Button disabled={busy} onClick={async()=>{setBusy(true);try{await install();void qc.invalidateQueries({queryKey:['funding-sequence']});void qc.invalidateQueries({queryKey:['email-templates']});toast.success('13 follow-ups added');}catch(e){toast.error(e instanceof Error?e.message:'Could not add follow-ups');}finally{setBusy(false);}}}><Download className="size-4"/>Add 13 follow-ups</Button>:<div className="space-y-2">{query.data.steps.map(step=><details key={step.step} className="rounded-md border border-border p-3"><summary className="cursor-pointer text-sm font-medium">Follow-up {step.step} · {step.gap_days} days after previous message {whatsapp?<Badge variant="outline">{step.whatsapp_status}</Badge>:null}</summary><div className="mt-3 space-y-3">{whatsapp?<><p className="whitespace-pre-wrap text-sm">{step.whatsapp_body}</p><Button size="sm" variant="outline" disabled={busy} onClick={async()=>{setBusy(true);try{const r=await submit({data:{step:step.step}});toast.success(`Meta status: ${r.status}`);void qc.invalidateQueries({queryKey:['funding-sequence']});}catch(e){toast.error(e instanceof Error?e.message:'Submission failed');}finally{setBusy(false);}}}><Send className="size-4"/>Submit / check Meta</Button></>:<div className="flex items-center gap-2"><Label htmlFor={`gap-${step.step}`}>Gap</Label><select id={`gap-${step.step}`} className="rounded-md border border-border bg-background px-2 py-1 text-sm" value={step.gap_days} onChange={async e=>{const r=await supabase.from('funding_sequence_steps').update({gap_days:Number(e.target.value)}).eq('step',step.step);if(r.error)toast.error(r.error.message);else void qc.invalidateQueries({queryKey:['funding-sequence']});}}><option value={2}>2 days</option><option value={3}>3 days</option></select></div>}</div></details>)}</div>}
+ {!whatsapp?query.data?.runs.map(run=><p key={run.id} className="break-words text-sm text-warning">Follow-up {run.state}: {run.last_error}</p>):null}
+ </section>;
+}

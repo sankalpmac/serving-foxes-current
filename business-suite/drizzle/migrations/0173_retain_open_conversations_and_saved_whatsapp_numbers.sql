@@ -1,0 +1,57 @@
+CREATE OR REPLACE FUNCTION public.prospect_conversation_closed(p_outcome text) RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path=public AS $$ SELECT replace(lower(btrim(coalesce(p_outcome,''))),' ','_') IN ('won','not_interested','declined','no','conversation_closed') $$;
+REVOKE ALL ON FUNCTION public.prospect_conversation_closed(text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.prospect_conversation_closed(text) TO authenticated,service_role;
+CREATE OR REPLACE FUNCTION public.prospect_followup_eligible(p_outcome text,p_attempts integer,p_contact_open boolean) RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path=public AS $$ SELECT coalesce(p_contact_open AND nullif(btrim(p_outcome),'') IS NOT NULL AND NOT public.prospect_conversation_closed(p_outcome),false) $$;
+REVOKE ALL ON FUNCTION public.prospect_followup_eligible(text,integer,boolean) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.prospect_followup_eligible(text,integer,boolean) TO authenticated,service_role;
+DO $$ DECLARE d text;old text;n text; BEGIN
+ SELECT pg_get_functiondef('public.member_follow_up_reminders(uuid,uuid,text,text,integer)'::regprocedure) INTO d;
+ old:=$o$AND (l.last_call_outcome='interested' OR (NOT EXISTS(SELECT 1 FROM public.whatsapp_messages r WHERE r.lead_id=l.id AND r.direction='inbound' AND public.follow_up_declined(r.body)) AND NOT EXISTS(SELECT 1 FROM public.sms_messages r WHERE r.lead_id=l.id AND r.direction='inbound' AND public.follow_up_declined(r.body))))$o$;
+ IF position(old IN d)=0 THEN RAISE EXCEPTION 'Reminder decline filter changed';END IF;d:=replace(d,old,'');
+ old:=$o$AND replace(lower(coalesce(l.last_call_outcome,'')),' ','_') NOT IN ('won','not_interested','wrong_number','declined','no')$o$;
+ IF position(old IN d)=0 THEN RAISE EXCEPTION 'Reminder terminal filter changed';END IF;d:=replace(d,old,'AND NOT public.prospect_conversation_closed(l.last_call_outcome)');
+ old:=$o$NULL::uuid,'Interested prospect',CASE WHEN NOT public.lead_call_remaining(l.id) THEN 'Calling paused pending Admin approval' WHEN l.follow_up_at IS NULL OR NOT isfinite(l.follow_up_at) THEN 'Follow-up date needed' END,5 FROM scoped l WHERE l.last_call_outcome='interested'$o$;
+ IF position(old IN d)=0 THEN RAISE EXCEPTION 'Retained reminder changed';END IF;
+ d:=replace(d,old,$r$NULL::uuid,'Open conversation',CASE WHEN replace(lower(coalesce(l.last_call_outcome,'')),' ','_')='wrong_number' THEN 'Contact details need updating' WHEN NOT public.lead_call_remaining(l.id) THEN 'Calling paused pending Admin approval' WHEN l.follow_up_at IS NULL OR NOT isfinite(l.follow_up_at) THEN 'Follow-up date needed' END,5 FROM scoped l WHERE l.last_call IS NOT NULL OR l.last_call_outcome IS NOT NULL OR l.follow_up_at IS NOT NULL OR l.enrolment_id IS NOT NULL OR l.last_reply IS NOT NULL OR l.last_email IS NOT NULL OR l.last_whatsapp IS NOT NULL OR l.last_sms IS NOT NULL$r$);EXECUTE d;
+ FOREACH n IN ARRAY ARRAY['performance_followup_summary','performance_followup_page'] LOOP
+  SELECT pg_get_functiondef(oid) INTO d FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname=n;
+  old:=$o$(public.lead_contact_open(l.id) AND (l.last_call_outcome='interested' OR (l.last_call_outcome='callback' AND public.lead_call_remaining(l.id))))$o$;
+  IF position(old IN d)=0 THEN RAISE EXCEPTION 'Performance follow-up filter changed';END IF;
+  d:=replace(d,old,'(public.lead_contact_open(l.id) AND NOT public.prospect_conversation_closed(l.last_call_outcome) AND (l.last_called_at IS NOT NULL OR l.last_call_outcome IS NOT NULL OR l.follow_up_at IS NOT NULL))');EXECUTE d;
+ END LOOP;
+ SELECT pg_get_functiondef('public.agent_prospect_tracks(uuid,text,integer,public.follow_up_direction)'::regprocedure) INTO d;
+ old:=$o$(l.last_call_outcome='interested' OR public.follow_up_eligible(id))$o$;IF position(old IN d)=0 THEN RAISE EXCEPTION 'Track eligibility changed';END IF;
+ d:=replace(d,old,'(NOT public.prospect_conversation_closed(l.last_call_outcome) AND public.lead_contact_open(l.id) AND (l.last_call_outcome IS NOT NULL OR public.follow_up_eligible(id)))');EXECUTE d;
+ SELECT pg_get_functiondef('public.agent_prospect_schedule(uuid,text,integer)'::regprocedure) INTO d;
+ old:=$o$(l.last_call_outcome='interested' OR l.follow_up_attempts<13)$o$;IF position(old IN d)=0 THEN RAISE EXCEPTION 'Schedule eligibility changed';END IF;d:=replace(d,old,'(NOT public.prospect_conversation_closed(l.last_call_outcome) AND public.lead_contact_open(l.id))');EXECUTE d;
+ SELECT pg_get_functiondef('public.retain_followup_cycle()'::regprocedure) INTO d;
+ old:='NEW.last_call_outcome IS DISTINCT FROM OLD.last_call_outcome OR NOT public.lead_call_remaining(NEW.id)';IF position(old IN d)=0 THEN RAISE EXCEPTION 'Retention guard changed';END IF;d:=replace(d,old,'public.prospect_conversation_closed(NEW.last_call_outcome) OR NOT public.lead_contact_open(NEW.id)');
+ d:=replace(d,'NOT public.lead_call_remaining(NEW.id) AND NEW.last_call_outcome IS NOT DISTINCT FROM OLD.last_call_outcome','(public.prospect_conversation_closed(NEW.last_call_outcome) OR NOT public.lead_contact_open(NEW.id))');EXECUTE d;
+ SELECT pg_get_functiondef('public.guard_prospect_call_schedule()'::regprocedure) INTO d;
+ old:='IF NEW.follow_up_at IS NOT NULL AND NOT public.lead_call_remaining(NEW.id) THEN';IF position(old IN d)=0 THEN RAISE EXCEPTION 'Call schedule guard changed';END IF;
+ d:=replace(d,old,'IF NEW.follow_up_at IS NOT NULL AND (public.prospect_conversation_closed(NEW.last_call_outcome) OR NEW.contact_stopped_at IS NOT NULL) THEN');EXECUTE d;
+END $$;
+CREATE OR REPLACE FUNCTION public.saved_whatsapp_recipient(p_lead uuid,p_phone text) RETURNS text LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$ DECLARE l public.leads; chosen text:=regexp_replace(coalesce(p_phone,''),'[^0-9]','','g');BEGIN
+ IF NOT public.can_email_lead(p_lead) THEN RAISE EXCEPTION 'This prospect is not available to you';END IF;
+ SELECT * INTO l FROM public.leads WHERE id=p_lead;
+ IF chosen ~ '^00' THEN chosen:=substring(chosen FROM 3);ELSIF chosen ~ '^0' THEN chosen:='44'||substring(chosen FROM 2);END IF;
+ IF chosen !~ '^[1-9][0-9]{7,14}$' OR NOT (public.norm_phone(l.phone)=public.norm_phone(chosen) OR EXISTS(SELECT 1 FROM jsonb_array_elements(coalesce(l.additional_contacts,'[]')) c WHERE public.norm_phone(c->>'phone')=public.norm_phone(chosen))) THEN RAISE EXCEPTION 'Choose a number saved on this prospect';END IF;
+ IF EXISTS(SELECT 1 FROM public.leads s WHERE s.contact_stopped_at IS NOT NULL AND (public.norm_phone(s.phone)=public.norm_phone(chosen) OR EXISTS(SELECT 1 FROM jsonb_array_elements(coalesce(s.additional_contacts,'[]')) c WHERE public.norm_phone(c->>'phone')=public.norm_phone(chosen)))) THEN RAISE EXCEPTION 'This number has opted out of contact';END IF;
+ RETURN chosen;END $$;
+REVOKE ALL ON FUNCTION public.saved_whatsapp_recipient(uuid,text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.saved_whatsapp_recipient(uuid,text) TO authenticated;
+CREATE OR REPLACE FUNCTION public.finish_prospect_conversation(p_lead uuid,p_won boolean,p_note text DEFAULT '') RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE actor uuid:=auth.uid();name text;BEGIN
+ IF NOT public.can_email_lead(p_lead) THEN RAISE EXCEPTION 'This prospect is not available to you';END IF;
+ IF p_won IS NULL OR length(coalesce(p_note,''))>1000 THEN RAISE EXCEPTION 'Invalid conversation result';END IF;
+ PERFORM 1 FROM public.leads WHERE id=p_lead FOR UPDATE;
+ IF NOT public.can_email_lead(p_lead) THEN RAISE EXCEPTION 'This prospect is not available to you';END IF;
+ SELECT coalesce(full_name,email) INTO name FROM public.profiles WHERE id=actor;
+ UPDATE public.leads SET last_call_outcome=CASE WHEN p_won THEN 'won' ELSE 'not interested' END,follow_up_at=NULL,follow_up_note=NULL WHERE id=p_lead;
+ PERFORM public.stop_enrolment(p_lead,CASE WHEN p_won THEN 'Member recorded a win' ELSE 'Customer closed the conversation' END);
+ UPDATE public.funding_sequence_runs SET state='stopped',last_error='Conversation finished',updated_at=now() WHERE lead_id=p_lead AND state IN ('pending','sending');
+ UPDATE public.whatsapp_sequence_runs SET state='stopped',last_error='Conversation finished',updated_at=now() WHERE lead_id=p_lead AND state IN ('pending','sending');
+ UPDATE public.sms_sequence_runs SET state='stopped',last_error='Conversation finished',updated_at=now() WHERE lead_id=p_lead AND state IN ('pending','sending');
+ INSERT INTO public.lead_events(lead_id,actor_id,actor_name,type,detail) VALUES(p_lead,actor,name,CASE WHEN p_won THEN 'conversation_won' ELSE 'conversation_closed' END,nullif(btrim(p_note),''));
+END $$;
+REVOKE ALL ON FUNCTION public.finish_prospect_conversation(uuid,boolean,text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.finish_prospect_conversation(uuid,boolean,text) TO authenticated;

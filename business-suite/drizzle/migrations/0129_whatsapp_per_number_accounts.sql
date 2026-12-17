@@ -1,0 +1,3 @@
+ALTER TABLE public.whatsapp_numbers ADD COLUMN waba_id text, ADD COLUMN token_secret_name text DEFAULT NULL, ADD COLUMN account_paused boolean NOT NULL DEFAULT false, ADD COLUMN account_pause_reason text, ADD COLUMN health jsonb, ADD COLUMN health_checked_at timestamptz;
+ALTER TABLE public.whatsapp_numbers ADD CONSTRAINT whatsapp_waba_digits CHECK(waba_id IS NULL OR waba_id ~ '^[0-9]{5,30}$'), ADD CONSTRAINT whatsapp_token_reference CHECK(token_secret_name IS NULL OR (purpose='inbound' AND token_secret_name='WHATSAPP_INBOUND_ACCESS_TOKEN'));
+COMMENT ON COLUMN public.whatsapp_numbers.token_secret_name IS 'Secret reference only, never a credential value. NULL preserves the existing gateway connection.';

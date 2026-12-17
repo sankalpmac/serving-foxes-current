@@ -1,0 +1,2 @@
+DROP POLICY "email template file reads" ON storage.objects;
+CREATE POLICY "email template file reads" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'email-template-files' AND public.is_approved(auth.uid()) AND EXISTS (SELECT 1 FROM public.email_templates t WHERE t.id::text = (storage.foldername(storage.objects.name))[2] AND (t.owner_id IS NULL OR t.owner_id = auth.uid())));

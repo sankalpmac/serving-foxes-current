@@ -1,0 +1,249 @@
+[
+  {
+    "step": 0,
+    "name": "sf_funding_request_noted",
+    "day": 0,
+    "body": "Hi {{1}},\n\nFurther to our conversation, your funding request of £{{2}} has been noted and your application is ready to get started 👍\n\nPlease reply below to confirm you'd like to go ahead, and I'll send over your confirmation link.\n\nBest,\n{{3}}\nAccount Manager\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Yes, go ahead"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 1,
+    "name": "sf_funding_confirmation",
+    "day": 1,
+    "body": "Hi {{1}},\n\nFurther to our conversation, I am pleased to confirm that your funding request of £{{2}} has been acknowledged.\n\nPlease confirm your details using the button below and we'll get your application kick-started.\n\nThanks,\n{{3}}\nAccount Manager\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "URL",
+        "text": "Confirm my details",
+        "url": "https://loaonecloud.netlify.app/"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 2,
+    "name": "sf_spend_question",
+    "day": 3,
+    "body": "Hi {{1}},\n\nQuick one, and be as chatty as you like 😊\n\nIf the funding was in place tomorrow, what's the first thing you'd spend it on? Tap an option below, or just reply in your own words.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Equipment / vehicles"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "Stock / materials"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "Hiring / wages"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 3,
+    "name": "sf_funding_types",
+    "day": 5,
+    "body": "Hi {{1}},\n\nA quick guide, because \"funding\" isn't one thing. Different needs suit different types:\n\n💷 Business loans – secured or unsecured, from £10k up to £2M\n🏛️ Growth Guarantee Scheme – government-backed finance up to £2M through accredited lenders\n🧾 Invoice finance – release cash tied up in unpaid invoices\n🚚 Asset finance – spread the cost of equipment, vehicles and machinery\n💳 Merchant cash advance – repaid from your card takings\n\nIf you'd like to see which could suit your business, tap below and we'll introduce you to the right partners.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Match me to partners"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 4,
+    "name": "sf_costs_update",
+    "day": 7,
+    "body": "Hi {{1}},\n\nDay-to-day costs such as materials, wages and fuel can add up quickly for a business. Funding can help spread those costs and keep cash flowing while you carry on trading.\n\nIf you'd like to see what's available, tap below and we'll start your 60-second review. No commitment.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Start my review"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 5,
+    "name": "sf_how_it_works",
+    "day": 9,
+    "body": "Hi {{1}},\n\nHere's how it works:\n\n✅ A quick review to see which finance options could suit your business\n✅ No credit check to start the review\n✅ You decide whether to go ahead\n✅ Our finance partners pay our fees, so you aren't charged by us\n\nTap below and we'll show you what's available.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Show me options"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 6,
+    "name": "sf_businesses_helped",
+    "day": 11,
+    "body": "Hi {{1}},\n\nA quick update from us: so far we've introduced 2,400+ businesses to our finance partners and helped arrange over £18M in funding.\n\nDifferent businesses, same starting point: a conversation like the one you've already had with us. If you'd like to see what could be possible for yours, tap below and we'll send over your confirmation link.\n\n{{2}}\nServing Foxes",
+    "footer": "Past results shown for illustration. Introducer only.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Send my link"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 7,
+    "name": "sf_timing_tip",
+    "day": 14,
+    "body": "Hi {{1}},\n\nA helpful tip: finance partners can take a few days to assess an application, so starting early gives you more time to compare your options before you need the funds.\n\nIf you'd like to get going, tap below and we'll start your 60-second review.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Get started"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 8,
+    "name": "sf_lender_checklist",
+    "day": 17,
+    "body": "Hi {{1}},\n\nEver wondered what lenders look at? Here's the short list:\n\n1️⃣ Turnover and trading history – how long, and how consistent\n2️⃣ Bank statements – the last 3–6 months of money in and out\n3️⃣ Business and personal credit profile\n4️⃣ What the money is for – a clear purpose like equipment, stock or hiring\n\nKnowing this up front helps you prepare. Tap below and we'll start your 60-second review.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Start my review"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 9,
+    "name": "sf_funding_uses",
+    "day": 20,
+    "body": "Hi {{1}},\n\nBusiness owners use funding in lots of ways:\n\n▪️ Taking on more jobs and customers than current cashflow allows\n▪️ Buying stock in larger quantities\n▪️ Growing without using personal savings\n▪️ Keeping ownership of the business, as these products aren't equity\n\nIf any of that sounds familiar, tap below and we'll send your confirmation link.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Send my link"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 10,
+    "name": "sf_growth_plans",
+    "day": 23,
+    "body": "Hi {{1}},\n\nMany business owners we speak to use funding to take on larger contracts, hire new people or upgrade equipment.\n\nIf any of that is on your plans, tap below and we'll send over your confirmation link. No commitment.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Send my link"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 11,
+    "name": "sf_recent_confirmations",
+    "day": 26,
+    "body": "Hi {{1}},\n\nLots of business owners have confirmed their applications with us recently, and we'd be glad to help you do the same.\n\nTap below and we'll send your confirmation link.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Send my link"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 12,
+    "name": "sf_all_options",
+    "day": 29,
+    "body": "Hi {{1}},\n\nIf you'd still like to explore your options, we can introduce you to our panel of finance partners in one go, so you don't need to contact lenders one by one.\n\nTap below to get started. And if you know another business owner who might benefit, just ask us about our referral scheme.\n\n{{2}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Get started"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  },
+  {
+    "step": 13,
+    "name": "sf_final_message",
+    "day": 33,
+    "body": "Hi {{1}},\n\nWe haven't heard back, so this is our final message about your funding enquiry.\n\nIf you'd still like to go ahead, tap below and we'll send your confirmation link. If not, no problem at all and we'll close your enquiry on {{2}}.\n\n{{3}}\nServing Foxes",
+    "footer": "Serving Foxes is an introducer, not a lender.",
+    "buttons": [
+      {
+        "type": "QUICK_REPLY",
+        "text": "Yes, go ahead"
+      },
+      {
+        "type": "QUICK_REPLY",
+        "text": "No thanks, stop"
+      }
+    ]
+  }
+]
